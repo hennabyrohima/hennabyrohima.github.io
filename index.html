@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Henna by Rohima – Order Fresh Mehndi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf1ee;--surface:#ffffff;--ink:#3a1d12;--muted:#7b5c50;--line:#ecd8d0;--accent:#6b2a14;--accent-ink:#ffffff;--mark:#e0a030;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d100b;--surface:#2a1812;--ink:#f6e9e2;--muted:#c4a597;--line:#43271d;--accent:#e0a030;--accent-ink:#2a1208;--mark:#e0a030;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d100b;--surface:#2a1812;--ink:#f6e9e2;--muted:#c4a597;--line:#43271d;--accent:#e0a030;--accent-ink:#2a1208;--mark:#e0a030;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:700;font-size:1.3rem}
+.logo span{background:var(--mark);color:#2a1208;padding:0 .35em;border-radius:4px;margin-right:.3em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.cartbtn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:9px 16px;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:6px 0;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 14px;max-width:46ch}
+.zone{display:inline-block;background:var(--surface);border:2px solid var(--mark);border-radius:10px;padding:8px 14px;font-weight:600;margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:120px;display:grid;place-items:center;font-size:3.2rem}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:600}
+.cat{color:var(--muted);font-size:.9rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+.price{font-weight:700;font-size:1.1rem}
+.add{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:8px 12px;font-weight:600}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));overflow:auto}
+aside.open{transform:none}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+.ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ah h2{margin:0;font-size:1.3rem}
+.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px}
+.items{flex:1;min-height:90px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .e{font-size:1.8rem}
+.it .t{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.empty{color:var(--muted);padding:20px 0}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;padding:10px 0}
+.field{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px;font-size:.95rem}
+.chk input{margin-top:5px;width:18px;height:18px}
+.buy{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:14px;font-weight:700}
+.buy:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:8px;font-weight:600;color:var(--accent)}
+:root:not([data-theme="light"]) .msg{color:var(--mark)}
+.steps{margin:0 0 18px;padding-left:20px;max-width:46ch;color:var(--muted)}
+.steps li{margin-bottom:2px}
+.about{margin-top:34px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:60ch}
+.about h2{margin:0 0 6px;font-size:1.2rem}
+.about p{margin:4px 0;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9}
+.scrim.open{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>মেহেন্দি</span>Henna by Rohima</div>
+  <button class="cartbtn" id="open" aria-label="Open cart">Cart (<span id="count">0</span>)</button>
+</header>
+<main>
+  <h1>Henna by Rohima</h1>
+  <p class="sub">Handmade mehndi for weddings, Eid, festivals and every day. Pay cash on delivery.</p>
+  <div class="zone">Delivery only within 7 km of our shop</div>
+  <ol class="steps"><li>Pick your mehndi and add it to the cart.</li><li>Fill in your address and confirm it is within 7 km.</li><li>Send the order by email. We will call you to confirm.</li></ol>
+  <div class="tools" id="tools" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+<section class="about"><h2>About Henna by Rohima</h2><p>Handmade mehndi for weddings, Eid, festivals and every day. Tell us your design idea in the order note and we will confirm it with you by phone.</p><p>Questions? Email fiorostime@gmail.com</p></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside id="cart" aria-label="Your cart">
+  <div class="ah"><h2>Your cart</h2><button class="x" id="close">Close</button></div>
+  <div class="items" id="items"></div>
+  <div class="total"><span>Total</span><span id="total">₹0</span></div>
+  <input class="field" id="nm" placeholder="Your name" autocomplete="name">
+  <input class="field" id="ph" placeholder="Phone number" autocomplete="tel" inputmode="tel">
+  <input class="field" id="ad" placeholder="Full delivery address" autocomplete="street-address">
+  <input class="field" id="lm" placeholder="Nearby landmark">
+  <input class="field" id="dt" type="date" aria-label="Date you need it">
+  <input class="field" id="nt" placeholder="Special request (design, time, etc.)">
+  <label class="chk"><input type="checkbox" id="km"><span>My address is within 7 km of the shop.</span></label>
+  <button class="buy" id="buy" disabled>Place order</button>
+  <div class="msg" id="msg" role="status"></div>
+</aside>
+<script>
+const PRODUCTS=[
+{id:11,n:"Both hands, simple design",c:"Designs",p:150,e:"✋",b:"#f3e3c9"},
+{id:12,n:"Both hands, full design",c:"Designs",p:350,e:"🖐️",b:"#f1ddd2"},
+{id:13,n:"Bridal mehndi, hands and feet",c:"Designs",p:1800,e:"👰",b:"#f3d9df"},
+{id:1,n:"Natural henna cone, 25 g",c:"Cones",p:40,e:"🌿",b:"#e6ecd6"},
+{id:2,n:"Bridal henna cone, 50 g",c:"Cones",p:90,e:"🤎",b:"#f1ddd2"},
+{id:3,n:"Dark stain cone, 30 g",c:"Cones",p:60,e:"🌰",b:"#ead9cf"},
+{id:4,n:"Cone combo, 5 pieces",c:"Combos",p:180,e:"✋",b:"#f3e3c9"},
+{id:5,n:"Bridal combo, 10 pieces",c:"Combos",p:320,e:"👰",b:"#f3d9df"},
+{id:6,n:"Lemon-sugar sealing spray",c:"Aftercare",p:70,e:"🍋",b:"#f6efc6"},
+{id:7,n:"Mehndi stain oil, 30 ml",c:"Aftercare",p:110,e:"🧴",b:"#e3ebe8"},
+{id:8,n:"Stencil set, 12 designs",c:"Extras",p:80,e:"🌸",b:"#f0dcec"}
+];
+const $=s=>document.querySelector(s);
+const tk=n=>"₹"+n.toLocaleString("en-IN");
+let cart={},cat="All";
+try{const s=localStorage.getItem("mehndi-cart");if(s)cart=JSON.parse(s)||{}}catch(e){}
+function save(){try{localStorage.setItem("mehndi-cart",JSON.stringify(cart))}catch(e){}}
+function tools(){
+  const cats=["All",...new Set(PRODUCTS.map(p=>p.c))];
+  $("#tools").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function grid(){
+  $("#grid").innerHTML=PRODUCTS.filter(p=>cat==="All"||p.c===cat).map(p=>`
+  <div class="card"><div class="pic" style="background:${p.b}">${p.e}</div>
+  <div class="info"><div class="name">${p.n}</div><div class="cat">${p.c}</div>
+  <div class="row"><span class="price">${tk(p.p)}</span><button class="add" data-id="${p.id}">Add</button></div></div></div>`).join("");
+}
+function render(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&PRODUCTS.some(p=>p.id==k));
+  let total=0,count=0;
+  $("#items").innerHTML=ids.length?ids.map(k=>{const p=PRODUCTS.find(x=>x.id==k),q=cart[k];total+=p.p*q;count+=q;
+    return `<div class="it"><span class="e">${p.e}</span><div class="t"><div>${p.n}</div><div class="cat">${tk(p.p)}</div></div>
+    <div class="qty"><button data-d="-1" data-id="${k}" aria-label="Remove one">−</button><span>${q}</span><button data-d="1" data-id="${k}" aria-label="Add one">+</button></div></div>`}).join(""):'<div class="empty">Your cart is empty. Add something from the shop.</div>';
+  $("#total").textContent=tk(total);$("#count").textContent=count;
+  $("#buy").disabled=!count;save();
+}
+function openCart(o){$("#cart").classList.toggle("open",o);$("#scrim").classList.toggle("open",o)}
+$("#tools").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;tools();grid()}};
+$("#grid").onclick=e=>{const id=e.target.dataset.id;if(id){cart[id]=(cart[id]||0)+1;$("#msg").textContent="";render()}};
+$("#items").onclick=e=>{const id=e.target.dataset.id,d=+e.target.dataset.d;if(id&&d){cart[id]=Math.max(0,(cart[id]||0)+d);render()}};
+$("#open").onclick=()=>openCart(true);$("#close").onclick=()=>openCart(false);$("#scrim").onclick=()=>openCart(false);
+$("#buy").onclick=()=>{
+  const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim(),lm=$("#lm").value.trim();
+  if(!nm||!ph||!ad){$("#msg").textContent="Enter your name, phone number and address to place the order.";return}
+  if(!$("#km").checked){$("#msg").textContent="Sorry, we deliver only within 7 km. Please confirm your address is within 7 km.";return}
+  const lines=Object.keys(cart).filter(k=>cart[k]>0).map(k=>{const p=PRODUCTS.find(x=>x.id==k);return p?p.n+" x "+cart[k]+" = "+tk(p.p*cart[k]):""}).filter(Boolean);
+  const body="Name: "+nm+"\nPhone: "+ph+"\nAddress: "+ad+"\nLandmark: "+lm+"\nDate needed: "+($("#dt").value||"Not given")+"\nNote: "+($("#nt").value.trim()||"None")+"\nWithin 7 km: Yes\n\nItems:\n"+lines.join("\n")+"\n\nTotal: "+$("#total").textContent+"\nPayment: Cash on delivery";
+  const a=document.createElement("a");
+  a.href="mailto:fiorostime@gmail.com?subject="+encodeURIComponent("New mehndi order from "+nm)+"&body="+encodeURIComponent(body);
+  a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  $("#msg").textContent="Your email app should open with the order filled in. Press Send to finish. If it did not open, email your order to fiorostime@gmail.com.";
+};
+tools();grid();render();
+</script>
+</body>
+</html>
